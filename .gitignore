@@ -1,0 +1,28 @@
+# Datasets
+*.csv
+*.jsonl
+
+# Saved models
+Saved_Models/
+*.pkl
+*.keras
+*.h5
+*.joblib
+
+# Virtual environments
+venv/
+.venv/
+env/
+activate/
+
+# Python cache
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Environment variables
+.env
+.env.*
+
+# VS Code
+.vscode/
