@@ -1,109 +1,26 @@
-
 # UC05 – Business Decision Note
 
-## Business Problem
+**Business problem:** Identify the customers staff should review first within 8% capacity.  
+**Model:** MLP Neural Network; selected using validation Recall@8%, Average Precision and ROC-AUC.  
+**Final test:** ROC-AUC 0.7423, AP 0.4114, Precision@8% 0.5168, Recall@8% 0.2415.
 
-The telecom company needs to identify customers
-who are likely to churn while maintaining a maximum
-customer review capacity of 8%.
+## Review queue
+8,411 of 105,144 eligible test records (8.000%).
+Captured 4,347 of 18,002 churners; missed 13,655; unnecessary contacts 4,064.
 
-## Proposed Solution
+## Simulated strategy costs
+- Do nothing: 1,800,200 units.
+- Model-based review: 1,394,231 units.
+- Difference: 405,969 units (22.55%).
+These are hypothetical evaluation costs, not financial savings or evidence of intervention impact.
 
-Use machine learning to rank customers according
-to their predicted churn risk.
+## Plan suitability and error review
+Potential downgrade reviews: 32,688; upgrade reviews: 17,881; suitable: 40,611.
+Satisfaction Band: High Satisfaction had an FNR of 98.51% (overall 75.85%). Interpret group differences cautiously; groups overlap and rates do not establish unfairness.
 
-Use regression predictions to support customer
-plan suitability analysis.
+## Decision
+Recommend a controlled, human-supervised pilot of risk-based review, subject to safety and data-quality checks.
+Rank by risk; enforce the queue cap; staff verify recommendations; monitor error rates and drift.
 
-## Selected Classification Model
-
-HistGradientBoosting
-
-The model was selected using September-October
-validation performance, prioritizing Recall@8%,
-followed by PR-AUC and ROC-AUC.
-
-## Final Test Results
-
-- ROC-AUC: 0.7427
-- PR-AUC: 0.4109
-- Precision@8%: 0.5162
-- Recall@8%: 0.2418
-
-## Customer Retention Review Queue
-
-- Eligible Customers: 100,878
-- Customers Selected: 8,070
-- Actual Review Capacity: 8.00%
-- Actual Churners: 17,231
-- Captured Churners: 4,166
-- Missed Churners: 13,065
-- Unnecessary Contacts: 3,904
-
-## Business Cost Comparison
-
-| Strategy | Hypothetical Cost |
-|---|---:|
-| Do Nothing | 1,723,100 units |
-| Model-Based Review | 1,334,090 units |
-
-- Hypothetical Cost Reduction: 389,010 units
-- Cost Reduction Percentage: 22.58%
-
-These values are classroom cost assumptions,
-not actual financial savings.
-
-## Customer Plan Suitability
-
-- Customers Analyzed: 104,897
-- Potential Downgrade Reviews: 33,016
-- Potential Upgrade Reviews: 17,876
-- Suitable Plans: 40,288
-
-Plan suitability recommendations require staff verification.
-
-## Error Analysis
-
-Customer group requiring investigation:
-
-- Group: Satisfaction Band: High Satisfaction
-- False Negative Rate: 98.14%
-
-This is an observed error pattern and does not
-automatically establish unfairness or discrimination.
-
-## Final Business Decision
-
-Recommend a controlled, human-supervised pilot of the model-based retention review strategy.
-
-## Operational Guidelines
-
-1. Rank customers according to churn risk.
-2. Maintain the maximum 8% review capacity.
-3. Allow retention staff to verify customer information.
-4. Review potential plan upgrade or downgrade options.
-5. Monitor missed churners and unnecessary contacts.
-6. Investigate group-wise prediction errors.
-
-## Next Experiment
-
-Conduct a controlled retention experiment.
-
-Randomly divide the selected customer queue into
-two groups:
-
-- Treatment Group: Receives approved retention outreach.
-- Control Group: Does not receive the additional outreach.
-
-Compare churn outcomes after the observation period.
-
-This experiment can help determine whether the
-retention intervention actually reduces churn.
-
-## Conclusion
-
-The proposed system supports risk-based customer
-prioritization and customer plan review.
-
-It does not guarantee customer retention or
-automatically prevent churn.
+## Next experiment
+With appropriate approval, randomly divide a review queue into two groups. Give one group approved outreach and compare later churn with a control group receiving no additional outreach. Report uncertainty and account for normal care. This is needed to estimate causal intervention impact.
